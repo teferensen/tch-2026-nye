@@ -18,6 +18,7 @@ All of the data lives in **`songs.tsv`**, which you can edit in Excel, Google Sh
 | Key, Tempo, Meter, Genre | Tempo is a number (BPM). Separate several genres with commas |
 | Hooktheory | Full URL of the TheoryTab page |
 | Structure | Sections in order, separated by `;` → `Intro; Verse; Chorus; Verse; Chorus; Bridge; Chorus` |
+| *(line breaks)* | Type `\n` in a Structure or Chords cell to start a new line → `Intro; Verse; Chorus\nVerse; Chorus\nBridge; Chorus`. Don't use Alt+Enter in Excel. It puts a real line break in the cell, which breaks the file |
 | Chords | One line per section, separated by `;`, as `Section: chords` → `Verse: E♭ B♭ Cm A♭; Chorus: A♭ B♭ E♭` |
 | Sheet Music | Image paths separated by `;` → `sheet-music/basket-case-verse.png; sheet-music/basket-case-chorus.png` |
 

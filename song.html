@@ -17,6 +17,11 @@
     <a class="back" href="index.html">&larr; All songs</a>
   </main>
 
+  <dialog id="viewer" class="viewer" aria-label="Sheet music, full screen">
+    <button class="viewer-close" type="button" aria-label="Close full screen">&times;</button>
+    <img id="viewer-img" alt="">
+  </dialog>
+
   <script src="app.js"></script>
   <script>
     (async () => {
@@ -34,8 +39,10 @@
       const empty = '<p class="muted">Not added yet.</p>';
       const split = v => (v || '').split(';').map(x => x.trim()).filter(Boolean);
 
-      const structure = split(s.Structure);
-      const chords = split(s.Chords);
+      // A typed \n (or \\n) in songs.tsv starts a new line.
+      const BREAK = /\\{1,2}n/;
+      const structure = (s.Structure || '').split(BREAK).map(split).filter(row => row.length);
+      const chords = (s.Chords || '').split(BREAK).flatMap(split);
       const sheets = split(s['Sheet Music']);
       const prev = songs[(i - 1 + songs.length) % songs.length];
       const next = songs[(i + 1) % songs.length];
@@ -59,7 +66,8 @@
 
         <section class="block">
           <h2>Song Structure</h2>
-          ${structure.length ? `<ol class="structure">${structure.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : empty}
+          ${structure.length ? `<div class="structure-rows">${structure.map(row =>
+              `<ol class="structure">${row.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`).join('')}</div>` : empty}
         </section>
 
         <section class="block">
@@ -82,6 +90,22 @@
           <a href="song.html?id=${encodeURIComponent(prev.id)}">&larr; ${esc(prev.Song)}</a>
           <a href="song.html?id=${encodeURIComponent(next.id)}">${esc(next.Song)} &rarr;</a>
         </nav>`);
+    })();
+
+    // Full-screen sheet music: tap an image to open, tap X / the background / Esc to close.
+    (() => {
+      const viewer = document.getElementById('viewer');
+      const big = document.getElementById('viewer-img');
+      document.getElementById('page').addEventListener('click', e => {
+        const img = e.target.closest('.sheets img');
+        if (!img) return;
+        big.src = img.src;
+        big.alt = img.alt;
+        viewer.showModal();
+      });
+      viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+      viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+      viewer.addEventListener('close', () => big.removeAttribute('src'));
     })();
   </script>
   <script>

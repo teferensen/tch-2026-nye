@@ -1,6 +1,6 @@
 // Service worker: saves the site on the device so it works with no internet.
 // Bump VERSION if you ever want to force every device to re-download everything.
-const VERSION = 'v1';
+const VERSION = 'v3';
 const CACHE = 'song-library-' + VERSION;
 
 const CORE = [
